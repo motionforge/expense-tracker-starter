@@ -28,7 +28,7 @@ Plain JavaScript (JSX, no TypeScript), no router, no state library, no persisten
 
 Transaction shape: `{ id, description, amount, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories are a hardcoded array in `App.jsx` shared by the form and the filter dropdown.
 
-Known gotcha: `amount` is stored as a **string** (both in the seed data and from the form input), so the `reduce` totals do string concatenation rather than numeric addition. Any code that sums or compares amounts must convert to numbers.
+`amount` is stored as a **number**. Form input arrives as a string and is converted with `parseFloat` in `handleSubmit`. Keep it numeric, or the `reduce` totals will join strings instead of adding.
 
 ## Lint notes
 
