@@ -26,7 +26,7 @@ Plain JavaScript (JSX, no TypeScript), no router, no state library, no persisten
 - [src/App.jsx](src/App.jsx) owns the `transactions` array (seed data in `useState`) and the shared `categories` list, and passes them down. Nothing is saved; a reload resets to the seed data.
 - [src/Summary.jsx](src/Summary.jsx) computes and shows the income, expense and balance totals from `transactions`.
 - [src/TransactionForm.jsx](src/TransactionForm.jsx) holds its own input state and passes each new transaction up through `onAdd`.
-- [src/TransactionList.jsx](src/TransactionList.jsx) holds its own type and category filter state and renders the filtered table.
+- [src/TransactionList.jsx](src/TransactionList.jsx) holds its own type and category filter state and renders the filtered table. Each row's Delete button asks for confirmation with `window.confirm`, then calls `onDelete(id)`.
 - Styling is plain CSS: [src/App.css](src/App.css) for the app, [src/index.css](src/index.css) for globals.
 
 Transaction shape: `{ id, description, amount, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories are a hardcoded array in `App.jsx` shared by the form and the filter dropdown.
