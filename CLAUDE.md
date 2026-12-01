@@ -23,7 +23,8 @@ There is no test runner configured yet.
 Plain JavaScript (JSX, no TypeScript), no router, no state library, no persistence.
 
 - [src/main.jsx](src/main.jsx) mounts `<App />` in `StrictMode`.
-- [src/App.jsx](src/App.jsx) is the entire app in one component: seed transactions, the add-transaction form state, filter state, derived totals (income / expenses / balance), and the filtered table are all local `useState` + inline computation. Nothing is saved; a reload resets to the seed data.
+- [src/App.jsx](src/App.jsx) owns all state (`transactions` plus form and filter state) as local `useState`, and renders the form and the filtered table inline. Nothing is saved; a reload resets to the seed data.
+- [src/Summary.jsx](src/Summary.jsx) receives `transactions` as a prop and computes and shows the income, expense and balance totals.
 - Styling is plain CSS: [src/App.css](src/App.css) for the app, [src/index.css](src/index.css) for globals.
 
 Transaction shape: `{ id, description, amount, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories are a hardcoded array in `App.jsx` shared by the form and the filter dropdown.
